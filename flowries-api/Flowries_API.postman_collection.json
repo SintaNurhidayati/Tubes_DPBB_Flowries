@@ -1,0 +1,305 @@
+{
+  "info": {
+    "_postman_id": "flowries-api-001",
+    "name": "Flowries API - Testing",
+    "description": "API untuk E-Commerce Flower Delivery - 9 HTTP Requests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "🔐 AUTH - Login Dulu!",
+      "item": [
+        {
+          "name": "LOGIN - Sinta (Pembeli)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"sinta@gmail.com\",\n  \"password\": \"sinta@gmail.com\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Login sebagai Sinta (Pembeli)\nDefault password = email"
+          },
+          "response": []
+        },
+        {
+          "name": "LOGIN - Rafi (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"rafi@gmail.com\",\n  \"password\": \"rafi@gmail.com\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Login sebagai Rafi (Admin)"
+          },
+          "response": []
+        },
+        {
+          "name": "LOGIN - Salwa (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"salwa@gmail.com\",\n  \"password\": \"salwa@gmail.com\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Login sebagai Salwa (Admin)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🌸 SINTA - Pembeli (3 requests)",
+      "item": [
+        {
+          "name": "1. GET Products - Lihat Katalog",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/products",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "products"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2. GET Vouchers - Lihat Voucher",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/vouchers",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "vouchers"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3. POST Transaction - Buat Pesanan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"TRX_TEST_001\",\n  \"userId\": 1,\n  \"total\": 250000,\n  \"metode\": \"Transfer Bank\",\n  \"alamat\": \"Jl. Test No.1\",\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"jumlah\": 2,\n      \"harga\": 50000,\n      \"warna\": \"Merah\",\n      \"jenisKertas\": \"Glossy\",\n      \"ukuran\": \"L\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/transactions",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "transactions"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "👤 RAFI - Admin (3 requests)",
+      "item": [
+        {
+          "name": "4. GET Users - Lihat Semua User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "users"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "5. POST Voucher - Tambah Voucher",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kode\": \"TESTING123\",\n  \"deskripsi\": \"Voucher Test Rafi\",\n  \"potongan\": 50000,\n  \"syarat\": 100000,\n  \"tipe\": \"Nominal\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/vouchers",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "vouchers"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "6. PUT User - Update Profile/Role",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Sinta Updated\",\n  \"tipeUser\": \"admin\",\n  \"noTelepon\": \"081999999999\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/users/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "users", "1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "📦 SALWA - Admin (3 requests)",
+      "item": [
+        {
+          "name": "7. POST Product - Tambah Produk",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Bunga Rose Premium\",\n  \"harga\": 75000,\n  \"deskripsi\": \"Rangkaian bunga rose premium pilihan\",\n  \"kategori\": \"Bunga\",\n  \"stock\": 25,\n  \"image\": \"rose-premium.jpg\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/products",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "products"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "8. GET Transactions - Lihat Transaksi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/transactions",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "transactions"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "9. PUT Transaction - Update Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"diproses\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/transactions/TRX001",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "transactions", "TRX001"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "⭐ Additional",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "health"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Placeholder untuk assets/images
+# Ganti dengan image asli untuk:
+# - rose.png (Bunga Mawar Merah)
+# - tulip.png (Bunga Tulip Kuning)
+# - sunflower.png (Bunga Matahari)
+# - sakura.png (Bunga Sakura)

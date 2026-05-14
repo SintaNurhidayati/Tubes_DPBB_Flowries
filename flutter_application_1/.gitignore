@@ -1,0 +1,50 @@
+cat > .gitignore << 'EOF'
+# Flutter
+.dart_tool/
+.build/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+pubspec.lock
+
+# Android
+android/.gradle/
+android/local.properties
+android/app/build/
+android/app/.cxx/
+
+# iOS
+ios/.symlinks/
+ios/Pods/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Zip files
+*.zip
+*.rar
+*.7z
+
+# Logs
+*.log
+*.tmp
+
+# OS
+Thumbs.db
+
+# Node modules (JANGAN DI-PUSH!)
+**/node_modules/
+**/.env
+**/.env.local
+**/flowries-api/node_modules/
+
+# Database
+**/*.sqlite
+**/*.db
+EOF

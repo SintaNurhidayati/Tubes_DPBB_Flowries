@@ -1,0 +1,270 @@
+{
+  "info": {
+    "_postman_id": "flowries-api-001",
+    "name": "Flowries API - E-Commerce Flower Delivery",
+    "description": "API untuk aplikasi e-commerce pengiriman bunga Flowries",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "🏪 SINTA - Katalog & Pembelian (3 endpoints)",
+      "description": "Endpoints untuk pembeli: lihat produk, lihat voucher, buat transaksi",
+      "item": [
+        {
+          "name": "GET Produk - Lihat Katalog Produk",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/products",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "products"]
+            },
+            "description": "Endpoint untuk lihat daftar semua produk\n**Request By: SINTA**\n**Method: GET**\n**Role: Pembeli**\n\nResponse: List produk dengan id, nama, harga, deskripsi, kategori, stock"
+          },
+          "response": []
+        },
+        {
+          "name": "GET Voucher - Lihat Daftar Voucher",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/vouchers",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "vouchers"]
+            },
+            "description": "Endpoint untuk lihat daftar voucher yang tersedia\n**Request By: SINTA**\n**Method: GET**\n**Role: Pembeli**\n\nResponse: List voucher dengan kode, deskripsi, potongan, syarat, tipe"
+          },
+          "response": []
+        },
+        {
+          "name": "POST Transaksi - Buat Pesanan Baru",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"TRX005\",\n  \"userId\": 1,\n  \"total\": 250000,\n  \"metode\": \"Transfer Bank\",\n  \"alamat\": \"Jl. Pembeli No.1\",\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"jumlah\": 2,\n      \"harga\": 50000,\n      \"warna\": \"Merah\",\n      \"jenisKertas\": \"Glossy\",\n      \"ukuran\": \"L\"\n    },\n    {\n      \"productId\": 2,\n      \"jumlah\": 1,\n      \"harga\": 65000,\n      \"warna\": \"Ungu\",\n      \"jenisKertas\": \"Matte\",\n      \"ukuran\": \"M\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/transactions",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "transactions"]
+            },
+            "description": "Endpoint untuk pembeli buat pesanan (transaksi) baru\n**Request By: SINTA**\n**Method: POST**\n**Role: Pembeli**\n\nRequest body: id, userId, total, metode, alamat, items\nResponse: Confirmation dengan transaction ID dan status 'menunggu'"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "👤 RAFI - Manajemen User & Voucher (3 endpoints)",
+      "description": "Endpoints untuk admin: kelola user, kelola voucher",
+      "item": [
+        {
+          "name": "GET Users - Lihat Daftar Semua User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "users"]
+            },
+            "description": "Endpoint untuk admin lihat semua user (pembeli dan admin)\n**Request By: RAFI**\n**Method: GET**\n**Role: Admin**\n\nResponse: List users dengan id, nama, email, tipeUser, noTelepon, alamat"
+          },
+          "response": []
+        },
+        {
+          "name": "POST Voucher - Tambah Voucher Baru",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kode\": \"DISKON50\",\n  \"deskripsi\": \"Diskon 50% untuk produk pilihan\",\n  \"potongan\": 50000,\n  \"syarat\": 100000,\n  \"tipe\": \"Nominal\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/vouchers",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "vouchers"]
+            },
+            "description": "Endpoint untuk admin tambah voucher baru\n**Request By: RAFI**\n**Method: POST**\n**Role: Admin**\n\nRequest body: kode, deskripsi, potongan, syarat, tipe\nResponse: Konfirmasi dengan voucher ID"
+          },
+          "response": []
+        },
+        {
+          "name": "PUT User - Update Profile/Role User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Sinta Pembeli Updated\",\n  \"email\": \"sinta.new@gmail.com\",\n  \"tipeUser\": \"admin\",\n  \"noTelepon\": \"081999999999\",\n  \"alamat\": \"Jl. Baru No.5\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/users/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "users", "1"]
+            },
+            "description": "Endpoint untuk admin update profil atau change role user\n**Request By: RAFI**\n**Method: PUT**\n**Role: Admin**\n\nRequest body: nama, email, tipeUser, noTelepon, alamat (all optional)\nResponse: Updated user data"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "📦 SALWA - Manajemen Produk & Transaksi (3 endpoints)",
+      "description": "Endpoints untuk admin: kelola produk, kelola transaksi",
+      "item": [
+        {
+          "name": "POST Produk - Tambah Produk Baru",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Bunga Mawar Pink\",\n  \"harga\": 55000,\n  \"deskripsi\": \"Rangkaian bunga mawar pink yang cantik dan wangi\",\n  \"kategori\": \"Bunga\",\n  \"stock\": 30,\n  \"image\": \"bunga-mawar-pink.jpg\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/products",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "products"]
+            },
+            "description": "Endpoint untuk admin tambah produk baru ke katalog\n**Request By: SALWA**\n**Method: POST**\n**Role: Admin**\n\nRequest body: nama, harga, deskripsi, kategori, stock, image\nResponse: Konfirmasi dengan product ID"
+          },
+          "response": []
+        },
+        {
+          "name": "GET Transaksi - Lihat Semua Transaksi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/transactions",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "transactions"]
+            },
+            "description": "Endpoint untuk admin lihat semua transaksi dengan status\n**Request By: SALWA**\n**Method: GET**\n**Role: Admin**\n\nResponse: List transaksi dengan id, userId, total, status, metode, tanggal, alamat"
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Transaksi - Update Status Transaksi",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"diproses\",\n  \"reviewAdded\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/transactions/TRX001",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "transactions", "TRX001"]
+            },
+            "description": "Endpoint untuk admin update status transaksi (menunggu → diproses → selesai)\n**Request By: SALWA**\n**Method: PUT**\n**Role: Admin**\n\nRequest body: status (menunggu|diproses|selesai|dibatalkan), reviewAdded (optional)\nResponse: Updated transaction status\n\n⚠️ Note: Setelah status = 'selesai', transaksi terkunci dan tidak bisa diubah"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "⭐ Additional Endpoints",
+      "description": "Endpoints tambahan untuk review dan management lainnya",
+      "item": [
+        {
+          "name": "GET Reviews - Lihat Review Transaksi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/reviews?transactionId=TRX001",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "reviews"],
+              "query": [
+                {
+                  "key": "transactionId",
+                  "value": "TRX001"
+                }
+              ]
+            },
+            "description": "Endpoint untuk lihat reviews dari transaksi tertentu\n**Method: GET**\nQuery params: transactionId (optional)\n\nResponse: List reviews dengan rating dan comment"
+          },
+          "response": []
+        },
+        {
+          "name": "POST Review - Tambah Review Produk",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"TRX001\",\n  \"productId\": 1,\n  \"rating\": 5,\n  \"comment\": \"Bunga sangat segar dan indah!\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/reviews",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "reviews"]
+            },
+            "description": "Endpoint untuk pembeli tambah review ke produk\n**Method: POST**\n\nRequest body: transactionId, productId, rating (1-5), comment\nResponse: Konfirmasi dengan review ID"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
